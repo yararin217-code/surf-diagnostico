@@ -226,14 +226,37 @@ export default function ResultadoPage() {
           <h1 className="text-2xl font-bold text-gray-800">{record.nombre_adulto} 👋</h1>
         </div>
 
-        {/* Bloque de salud mental — solo cuando rv.alerta_salud_mental es true */}
-        {/* PENDIENTE: texto de Yara. Descomenta y agrega el copy cuando esté listo. */}
-        {/* {rv.alerta_salud_mental && (
+        {/* Bloque de salud mental */}
+        {rv.alerta_salud_mental && (
           <div className="bg-amber-50 border border-amber-200 rounded-2xl p-5 mb-5">
-            <p className="text-sm font-semibold text-amber-800 mb-2">⚠️ TÍTULO DEL BLOQUE</p>
-            <p className="text-sm text-amber-700 leading-relaxed">TEXTO DEL BLOQUE</p>
+            <p className="text-sm font-bold text-amber-800 mb-3">Antes de continuar, una nota importante</p>
+            {record.principal_preocupacion === 'Ansiedad, tristeza o aislamiento' ? (
+              <>
+                <p className="text-sm text-amber-800 leading-relaxed mb-2">
+                  Marcaste que tu principal preocupación es ansiedad, tristeza o aislamiento en tu hijo/a. Eso merece más que un diagnóstico relacional.
+                </p>
+                <p className="text-sm text-amber-800 leading-relaxed mb-2">
+                  Este resultado puede ayudarte a entender cómo se comunican — pero si hay señales de malestar emocional en tu hijo/a, el paso más importante es una valoración con un profesional de salud mental. No tienes que esperar a que sea una crisis para pedirla.
+                </p>
+                <p className="text-sm text-amber-700 leading-relaxed">
+                  El resultado que sigue sigue siendo útil. Léelo con eso en mente.
+                </p>
+              </>
+            ) : (
+              <>
+                <p className="text-sm text-amber-800 leading-relaxed mb-2">
+                  Tus respuestas indican que la situación en casa está en un punto de alta tensión. Eso es mucho peso para cargarlo solo/a.
+                </p>
+                <p className="text-sm text-amber-800 leading-relaxed mb-2">
+                  Este diagnóstico puede orientarte sobre la dinámica entre ustedes, pero un nivel de tensión así también merece el acompañamiento de un profesional — ya sea para ti, para tu hijo/a, o para los dos juntos.
+                </p>
+                <p className="text-sm text-amber-700 leading-relaxed">
+                  El resultado que sigue es un mapa. Úsalo, pero no lo uses solo.
+                </p>
+              </>
+            )}
           </div>
-        )} */}
+        )}
 
         {/* Ola principal + intensidad */}
         <div className={`bg-gradient-to-br ${gradientClass} rounded-3xl p-6 text-white mb-5 shadow-lg`}>
