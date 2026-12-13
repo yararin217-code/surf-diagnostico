@@ -4,11 +4,11 @@ export default function HomePage() {
   return (
     <main className="min-h-screen bg-gradient-to-br from-[#e8f9f9] via-white to-[#f0fafa] flex flex-col">
       {/* Header */}
-      <header className="flex items-center justify-between px-6 py-5 max-w-5xl mx-auto w-full">
-        <div className="flex items-center gap-2">
-          <span className="text-2xl font-bold text-[#50c4c6]">SURF</span>
-          <span className="text-sm text-gray-400 font-medium hidden sm:inline">
-            Test de 2 minutos sobre la conexión con tu adolescente
+      <header className="flex items-center justify-center px-6 py-5 max-w-5xl mx-auto w-full">
+        <div className="flex flex-col items-center text-center">
+          <span className="text-xl font-bold text-[#50c4c6]">¿Qué surfista eres en tu casa?</span>
+          <span className="text-sm text-gray-400 font-medium">
+            Test de 3 minutos sobre la conexión con tu adolescente
           </span>
         </div>
       </header>
@@ -62,7 +62,7 @@ export default function HomePage() {
                   clipRule="evenodd"
                 />
               </svg>
-              Toma solo 5 minutos
+              Toma solo 3 minutos
             </span>
             <span className="flex items-center gap-1.5">
               <svg className="w-4 h-4 text-[#50c4c6]" fill="currentColor" viewBox="0 0 20 20">

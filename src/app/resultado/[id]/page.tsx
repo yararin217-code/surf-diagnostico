@@ -142,9 +142,9 @@ export default function ResultadoPage() {
       <main className="min-h-screen bg-gradient-to-br from-[#e8f9f9] via-white to-[#f0fafa] flex items-center justify-center px-4">
         <div className="max-w-md w-full mx-auto text-center">
           <div className="text-center mb-8">
-            <Link href="/" className="inline-flex items-center gap-2">
-              <span className="text-2xl font-bold text-[#50c4c6]">¿Qué surfista eres en tu casa?</span>
-              <span className="text-sm text-gray-400">Test de 2 minutos sobre la conexión con tu adolescente</span>
+            <Link href="/" className="inline-flex flex-col items-center gap-1">
+              <span className="text-xl font-bold text-[#50c4c6]">¿Qué surfista eres en tu casa?</span>
+              <span className="text-sm text-gray-400">Test de 3 minutos sobre la conexión con tu adolescente</span>
             </Link>
           </div>
 
@@ -214,9 +214,9 @@ export default function ResultadoPage() {
 
         {/* Logo */}
         <div className="text-center mb-8">
-          <Link href="/" className="inline-flex items-center gap-2">
-            <span className="text-2xl font-bold text-[#50c4c6]">¿Qué surfista eres en tu casa?</span>
-            <span className="text-sm text-gray-400">Test de 2 minutos sobre la conexión con tu adolescente</span>
+          <Link href="/" className="inline-flex flex-col items-center gap-1">
+            <span className="text-xl font-bold text-[#50c4c6]">¿Qué surfista eres en tu casa?</span>
+            <span className="text-sm text-gray-400">Test de 3 minutos sobre la conexión con tu adolescente</span>
           </Link>
         </div>
 
@@ -239,7 +239,10 @@ export default function ResultadoPage() {
                   Este resultado puede ayudarte a entender cómo se comunican — pero si hay señales de malestar emocional en tu hijo/a, el paso más importante es una valoración con un profesional de salud mental. No tienes que esperar a que sea una crisis para pedirla.
                 </p>
                 <p className="text-sm text-amber-700 leading-relaxed">
-                  El resultado que sigue sigue siendo útil. Léelo con eso en mente.
+                  Lo que viene sigue siendo útil. Léelo con eso en mente.
+                </p>
+                <p className="text-sm font-semibold text-amber-800 mt-3">
+                  Si notas señales de que podría hacerse daño, no esperes: busca ayuda de inmediato.
                 </p>
               </>
             ) : (
@@ -252,6 +255,9 @@ export default function ResultadoPage() {
                 </p>
                 <p className="text-sm text-amber-700 leading-relaxed">
                   El resultado que sigue es un mapa. Úsalo, pero no lo uses solo.
+                </p>
+                <p className="text-sm font-semibold text-amber-800 mt-3">
+                  Si notas señales de que podría hacerse daño, no esperes: busca ayuda de inmediato.
                 </p>
               </>
             )}
@@ -321,31 +327,6 @@ export default function ResultadoPage() {
           </p>
         </div>
 
-        {/* Perfil de comunicación — palabras clave por persona */}
-        {(rv.palabra_adulto || rv.palabra_hijo) && (
-          <div className="card mb-5 border border-[#50c4c6]/20">
-            <p className="text-xs font-semibold text-[#50c4c6] uppercase tracking-wide mb-4">
-              🔑 Tu perfil de comunicación
-            </p>
-            <div className="grid grid-cols-2 gap-3">
-              {rv.palabra_adulto && (
-                <div className="bg-[#e8f9f9] rounded-xl p-3">
-                  <p className="text-[10px] font-medium text-gray-500 uppercase tracking-wide mb-1">Tu tendencia</p>
-                  <p className="text-sm text-gray-700 leading-snug">{rv.palabra_adulto}</p>
-                </div>
-              )}
-              {rv.palabra_hijo && (
-                <div className="bg-gray-50 rounded-xl p-3">
-                  <p className="text-[10px] font-medium text-gray-500 uppercase tracking-wide mb-1">Su tendencia</p>
-                  <p className="text-sm text-gray-700 leading-snug">{rv.palabra_hijo}</p>
-                </div>
-              )}
-            </div>
-            <p className="text-xs text-gray-400 mt-3 leading-relaxed">
-              Reconocer las tendencias de cada uno puede ayudarte a elegir mejor el momento y el tono cuando quieras acercarte.
-            </p>
-          </div>
-        )}
 
         {/* Compartir */}
         <div className="flex justify-center mb-6">

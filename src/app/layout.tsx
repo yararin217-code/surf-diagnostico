@@ -11,7 +11,7 @@ const inter = Inter({
 export const metadata: Metadata = {
   title: '¿Qué surfista eres en tu casa? | Yara Moreno: The Cool Mom',
   description:
-    'Test de 2 minutos sobre la conexión con tu adolescente. Responde y descubre qué surfista eres en tu casa.',
+    'Test de 3 minutos sobre la conexión con tu adolescente. Responde y descubre qué surfista eres en tu casa.',
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

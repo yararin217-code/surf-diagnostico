@@ -212,9 +212,9 @@ export default function DiagnosticoForm() {
     <div className="max-w-lg mx-auto px-4 py-8">
       {/* Logo */}
       <div className="text-center mb-6">
-        <a href="/" className="inline-flex items-center gap-2">
-          <span className="text-2xl font-bold text-[#50c4c6]">¿Qué surfista eres en tu casa?</span>
-          <span className="text-sm text-gray-400">Test de 2 minutos sobre la conexión con tu adolescente</span>
+        <a href="/" className="inline-flex flex-col items-center gap-1">
+          <span className="text-xl font-bold text-[#50c4c6]">¿Qué surfista eres en tu casa?</span>
+          <span className="text-sm text-gray-400">Test de 3 minutos sobre la conexión con tu adolescente</span>
         </a>
       </div>
 
