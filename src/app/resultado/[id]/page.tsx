@@ -14,6 +14,11 @@ interface ResultRecord {
   fase_surf: string
   resultado_visible: ResultadoVisible
   prioridad_comercial: string
+  adulto_final_number?: number
+  hijo_final_number?: number
+  palabra_adulto?: string
+  palabra_hijo?: string
+  consejo_hijo?: string
 }
 
 const SURF_COLORS: Record<string, string> = {
@@ -24,9 +29,9 @@ const SURF_COLORS: Record<string, string> = {
 }
 
 const SURF_EMOJI: Record<string, string> = {
-  'S — Sintonizar': '🎯',
-  'U — Ubicar': '🗺️',
-  'R — Reparar': '🔧',
+  'S — Sincronizar': '🎯',
+  'U — Ubicar límites': '🗺️',
+  'R — Reconectar': '🔧',
   'F — Fortalecer': '💪',
 }
 
@@ -98,18 +103,22 @@ export default function ResultadoPage() {
         return
       }
 
-      if (!id.startsWith('demo-')) {
-        try {
-          const res = await fetch(`/api/resultado/${id}`)
-          if (res.ok) {
-            const json = await res.json()
-            setRecord(json.record)
-            setLoading(false)
-            return
-          }
-        } catch {
-          // silencioso
+      if (id.startsWith('demo-')) {
+        setFueraDeRango(true)
+        setLoading(false)
+        return
+      }
+
+      try {
+        const res = await fetch(`/api/resultado/${id}`)
+        if (res.ok) {
+          const json = await res.json()
+          setRecord(json.record)
+          setLoading(false)
+          return
         }
+      } catch {
+        // silencioso
       }
 
       setNotFound(true)
@@ -233,10 +242,10 @@ export default function ResultadoPage() {
             {record.principal_preocupacion === 'Ansiedad, tristeza o aislamiento' ? (
               <>
                 <p className="text-sm text-amber-800 leading-relaxed mb-2">
-                  Marcaste que tu principal preocupación es ansiedad, tristeza o aislamiento en tu hijo/a. Eso merece más que un test.
+                  Marcaste que tu principal preocupación es ansiedad, tristeza o aislamiento en {record.nombre_hijo}. Eso merece más que un test.
                 </p>
                 <p className="text-sm text-amber-800 leading-relaxed mb-2">
-                  Este resultado puede ayudarte a entender cómo se comunican — pero si hay señales de malestar emocional en tu hijo/a, el paso más importante es una valoración con un profesional de salud mental. No tienes que esperar a que sea una crisis para pedirla.
+                  Este resultado puede ayudarte a entender cómo se comunican — pero si hay señales de malestar emocional en {record.nombre_hijo}, el paso más importante es una valoración con un profesional de salud mental. No tienes que esperar a que sea una crisis para pedirla.
                 </p>
                 <p className="text-sm text-amber-700 leading-relaxed">
                   Lo que viene sigue siendo útil. Léelo con eso en mente.
@@ -270,7 +279,7 @@ export default function ResultadoPage() {
             <p className="text-xs font-medium text-white/70 uppercase tracking-wide">
               Tu ola principal
             </p>
-            {rv.intensidad && (
+            {rv.intensidad && !rv.ya_agarraste && (
               <span className={`text-xs font-semibold px-3 py-1 rounded-full ${intensidadStyle}`}>
                 {rv.intensidad}
               </span>
@@ -281,7 +290,7 @@ export default function ResultadoPage() {
         </div>
 
         {/* Segunda ola */}
-        {rv.segunda_ola && (
+        {rv.segunda_ola && !rv.ya_agarraste && (
           <div className="flex items-center gap-3 bg-white border border-gray-100 rounded-2xl px-4 py-3 mb-4 shadow-sm">
             <div className="w-2 h-2 rounded-full bg-gray-300 shrink-0" />
             <p className="text-sm text-gray-500">
@@ -314,6 +323,15 @@ export default function ResultadoPage() {
           <p className="text-sm text-gray-700 leading-relaxed">{rv.reto}</p>
         </div>
 
+        {/* Nota evaluación profesional */}
+        {rv.nota_evaluacion_profesional && (
+          <div className="bg-blue-50 border border-blue-100 rounded-2xl p-4 mb-4">
+            <p className="text-sm text-blue-700 leading-relaxed">
+              <span className="font-semibold">Nota: </span>{rv.nota_evaluacion_profesional}
+            </p>
+          </div>
+        )}
+
         {/* Frase puente */}
         <div className="bg-gray-50 border border-gray-200 rounded-2xl p-5 mb-6">
           <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-3">
@@ -327,6 +345,31 @@ export default function ResultadoPage() {
           </p>
         </div>
 
+        {/* Lo que dicen sus fechas */}
+        {record.hijo_final_number !== undefined && record.palabra_adulto && record.palabra_hijo && (
+          <div className="bg-gray-50 border border-gray-200 rounded-2xl p-5 mb-6">
+            <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-1">
+              Lo que dicen sus fechas
+            </p>
+            <p className="text-xs text-gray-400 mb-4">(un dato simbólico, para leerlo con curiosidad)</p>
+            <div className="space-y-1 mb-4">
+              <p className="text-sm text-gray-600">
+                {record.nombre_adulto}:{' '}
+                <span className="font-medium text-gray-700">{record.palabra_adulto}</span>
+              </p>
+              <p className="text-sm text-gray-600">
+                {record.nombre_hijo}:{' '}
+                <span className="font-medium text-gray-700">{record.palabra_hijo}</span>
+              </p>
+            </div>
+            {record.consejo_hijo && (
+              <p className="text-sm text-gray-700 leading-relaxed">
+                <span className="font-semibold">Para conectar con {record.nombre_hijo}:</span>{' '}
+                {record.consejo_hijo}
+              </p>
+            )}
+          </div>
+        )}
 
         {/* Compartir */}
         <div className="flex justify-center mb-6">
@@ -334,23 +377,31 @@ export default function ResultadoPage() {
         </div>
 
         {/* CTA */}
-        <div className="card text-center border-[#50c4c6]/20 bg-gradient-to-br from-[#50c4c6]/5 to-white">
-          <h3 className="text-lg font-bold text-gray-800 mb-2">
-            ¿Quieres entender mejor tu caso?
-          </h3>
-          <p className="text-sm text-gray-500 mb-5 leading-relaxed">
-            Este resultado es solo el primer mapa. Si quieres revisar lo que está pasando con
-            más claridad y saber por dónde empezar, puedes solicitar una orientación conmigo.
-          </p>
-          <a
-            href={whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-block bg-[#25D366] hover:bg-[#1ebe5a] text-white font-semibold px-8 py-3.5 rounded-full transition-all duration-200 shadow-md hover:shadow-lg"
-          >
-            💬 Quiero orientación
-          </a>
-        </div>
+        {rv.ya_agarraste ? (
+          <div className="card text-center border-[#50c4c6]/20 bg-gradient-to-br from-[#50c4c6]/5 to-white">
+            <p className="text-sm text-gray-600 leading-relaxed">
+              Si quieres seguir fortaleciendo el vínculo, aquí estoy.
+            </p>
+          </div>
+        ) : (
+          <div className="card text-center border-[#50c4c6]/20 bg-gradient-to-br from-[#50c4c6]/5 to-white">
+            <h3 className="text-lg font-bold text-gray-800 mb-2">
+              ¿Quieres entender mejor tu caso?
+            </h3>
+            <p className="text-sm text-gray-500 mb-5 leading-relaxed">
+              Este resultado es solo el primer mapa. Si quieres revisar lo que está pasando con
+              más claridad y saber por dónde empezar, puedes solicitar una orientación conmigo.
+            </p>
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-block bg-[#25D366] hover:bg-[#1ebe5a] text-white font-semibold px-8 py-3.5 rounded-full transition-all duration-200 shadow-md hover:shadow-lg"
+            >
+              💬 Quiero orientación
+            </a>
+          </div>
+        )}
 
         {/* Disclaimer */}
         <p className="text-xs text-gray-400 text-center mt-8 leading-relaxed max-w-sm mx-auto">

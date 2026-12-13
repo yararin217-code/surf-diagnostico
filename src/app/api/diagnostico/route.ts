@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { fullFormSchema } from '@/lib/validations'
 import { calcularResultado } from '@/lib/diagnostico'
-import { calculateNumerology, getLecturaSimbolica } from '@/lib/numerologia'
+import { calculateNumerology, getLecturaSimbolica, CONSEJO_POR_NUMERO } from '@/lib/numerologia'
 
 const supabaseConfigured =
   !!process.env.NEXT_PUBLIC_SUPABASE_URL && !!process.env.SUPABASE_SERVICE_ROLE_KEY
@@ -19,6 +19,19 @@ export async function POST(req: NextRequest) {
     }
 
     const data = parsed.data
+
+    // Validar coherencia edad_hijo vs cumple_hijo (máx. 1 año de diferencia)
+    if (data.cumple_hijo) {
+      const childBirth = new Date(data.cumple_hijo)
+      const today = new Date()
+      const ageFromBirth = (today.getTime() - childBirth.getTime()) / (365.25 * 24 * 60 * 60 * 1000)
+      if (Math.abs(ageFromBirth - data.edad_hijo) > 1) {
+        return NextResponse.json(
+          { error: 'La fecha de nacimiento no coincide con la edad indicada. Por favor, verifica los datos.' },
+          { status: 400 }
+        )
+      }
+    }
 
     // Detectar si la edad está fuera del rango del diagnóstico
     const edadFueraDeRango = data.edad_hijo < 10 || data.edad_hijo > 25
@@ -83,7 +96,10 @@ export async function POST(req: NextRequest) {
         q_miedo_perder_vinculo: data.q_miedo_perder_vinculo,
         q_sin_ruta: data.q_sin_ruta,
       },
-      data.edad_hijo
+      data.edad_hijo,
+      data.principal_preocupacion,
+      data.nombre_adulto,
+      data.nombre_hijo
     )
 
     const adultoNum = calculateNumerology(data.cumple_adulto)
@@ -101,6 +117,12 @@ export async function POST(req: NextRequest) {
       data.principal_preocupacion === 'Ansiedad, tristeza o aislamiento' ||
       resultado_visible.intensidad === 'Momento crítico'
 
+    const nota_evaluacion_profesional =
+      data.principal_preocupacion === 'Apatía o falta de motivación' ||
+      data.principal_preocupacion === 'Baja autoestima'
+        ? 'Si estos síntomas llevan varias semanas, puede ser útil consultar con un profesional de salud mental.'
+        : undefined
+
     const record = {
       nombre_adulto: data.nombre_adulto,
       nombre_hijo: data.nombre_hijo,
@@ -113,8 +135,14 @@ export async function POST(req: NextRequest) {
         palabra_adulto: adultoNum.keyword,
         palabra_hijo: hijoNum.keyword,
         alerta_salud_mental,
+        ...(nota_evaluacion_profesional ? { nota_evaluacion_profesional } : {}),
       },
       prioridad_comercial,
+      adulto_final_number: adultoNum.final_number,
+      hijo_final_number: hijoNum.final_number,
+      palabra_adulto: adultoNum.keyword,
+      palabra_hijo: hijoNum.keyword,
+      consejo_hijo: CONSEJO_POR_NUMERO[hijoNum.final_number] ?? '',
     }
 
     // Modo demo: sin Supabase configurado

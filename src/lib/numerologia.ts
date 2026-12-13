@@ -19,6 +19,21 @@ const KEYWORDS: Record<number, string> = {
   33: 'servicio, cuidado profundo, enseñanza',
 }
 
+export const CONSEJO_POR_NUMERO: Record<number, string> = {
+  1: 'Dale opciones en lugar de órdenes. Cuando le preguntas cómo resolverlo, se compromete más que cuando se lo impones.',
+  2: 'Cuida el tono más que las palabras. Habla en privado y con calma; un regaño delante de otros le pesa el doble.',
+  3: 'Conversa mientras hacen algo juntos: cocinar, caminar, ir en el carro. Le sale más fácil hablar cuando no se siente en un interrogatorio.',
+  4: 'Acuerdos claros y con anticipación. Los cambios de último minuto le generan resistencia; explícale siempre el porqué.',
+  5: 'Negocia espacios de libertad con límites claros. El "porque sí" le dispara la rebeldía; las conversaciones cortas le funcionan mejor.',
+  6: 'Reconoce lo que hace por los demás. Necesita sentir que la relación está bien para poder hablar de lo difícil.',
+  7: 'Dale tiempo antes de esperar una respuesta. Pregunta, suelta y vuelve más tarde; a veces un mensaje escrito abre más que una charla.',
+  8: 'Evita las luchas de poder. Dale responsabilidades reales y reconoce sus logros concretos.',
+  9: 'Le importa lo justo y cómo se sienten los demás. Explica los límites desde el impacto en otros, y después de un conflicto conversen para cerrarlo.',
+  11: 'Percibe tu estado aunque no lo digas. Nómbralo con honestidad ("hoy tengo poca energía, no es contigo") para que no lo cargue como propio.',
+  22: 'Muéstrale para qué sirve lo que le pides. Conecta los acuerdos con sus planes y metas.',
+  33: 'Tiende a cargar con las emociones de otros. Recuérdale que no tiene que arreglarlo todo y que también puede pedir ayuda.',
+}
+
 const COMBINATION_READINGS: Record<string, string> = {
   // Entradas originales (20)
   '8-5': 'Posible tensión entre control y libertad.',

@@ -34,6 +34,8 @@ export interface ResultadoVisible {
   palabra_adulto?: string
   palabra_hijo?: string
   alerta_salud_mental?: boolean
+  ya_agarraste?: boolean
+  nota_evaluacion_profesional?: string
 }
 
 export interface DiagnosticoRecord {

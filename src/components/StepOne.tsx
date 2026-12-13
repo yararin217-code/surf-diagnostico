@@ -122,6 +122,12 @@ export default function StepOne({ data, errors, onChange }: StepOneProps) {
         {errors.whatsapp && <p className="error-msg">{errors.whatsapp}</p>}
       </div>
 
+      {/* Privacidad */}
+      <p className="text-xs text-gray-400 leading-relaxed flex items-start gap-1.5">
+        <span>🔒</span>
+        <span>Tus datos se usan únicamente para enviarte tu resultado y personalizar la experiencia. No los compartimos con terceros.</span>
+      </p>
+
       {/* Rol */}
       <div>
         <label className="label" htmlFor="rol">

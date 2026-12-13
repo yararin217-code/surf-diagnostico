@@ -29,7 +29,7 @@ const SILENCIO: Record<GrupoEdad, ResultadoVisible> = {
     ola_principal: 'Ola de Silencio Emocional',
     explicacion:
       'A esta edad los niños/as que están entrando a la adolescencia pueden cerrarse de golpe, especialmente si sienten que no van a ser entendidos. El silencio no siempre es rechazo — muchas veces es ensayo.',
-    fase_surf: 'S — Sintonizar',
+    fase_surf: 'S — Sincronizar',
     reto: 'Durante las próximas 24 horas, haz una actividad junto a él/ella sin hablar de temas importantes. La conexión sin agenda primero.',
     frase_puente: 'No tengo que entenderlo todo. Solo quiero estar cerca.',
   },
@@ -37,7 +37,7 @@ const SILENCIO: Record<GrupoEdad, ResultadoVisible> = {
     ola_principal: 'Ola de Silencio Emocional',
     explicacion:
       'Puede que en este momento tu hijo/a esté hablando menos, evitando conversaciones o respondiendo desde la distancia. A esta edad el grupo de pares toma mucho peso y el adulto puede sentirse desplazado. El primer paso no es presionar más, sino crear una entrada segura para volver a conversar.',
-    fase_surf: 'S — Sintonizar',
+    fase_surf: 'S — Sincronizar',
     reto: 'Durante las próximas 24 horas, haz una pregunta sin corregir la respuesta. Solo escucha.',
     frase_puente: 'Quiero entenderte mejor, no empezar otra pelea.',
   },
@@ -45,7 +45,7 @@ const SILENCIO: Record<GrupoEdad, ResultadoVisible> = {
     ola_principal: 'Ola de Silencio Emocional',
     explicacion:
       'A esta edad el silencio suele ser una forma de pedir espacio y ser tratado/a como alguien con criterio propio. Forzar la conversación puede profundizar el cierre. Lo que más funciona es mostrar disponibilidad sin condiciones.',
-    fase_surf: 'S — Sintonizar',
+    fase_surf: 'S — Sincronizar',
     reto: 'Escríbele un mensaje corto sin esperar respuesta inmediata. Solo hazle saber que estás ahí cuando quiera hablar.',
     frase_puente: 'No necesito que me cuentes todo. Solo quiero que sepas que siempre puedes.',
   },
@@ -53,7 +53,7 @@ const SILENCIO: Record<GrupoEdad, ResultadoVisible> = {
     ola_principal: 'Ola de Silencio Emocional',
     explicacion:
       'Con un hijo/a mayor, el silencio puede venir de una dinámica instalada desde antes: si las conversaciones terminaban en conflicto, aprendió a no hablar. Reconstruir eso requiere paciencia y conversaciones distintas.',
-    fase_surf: 'S — Sintonizar',
+    fase_surf: 'S — Sincronizar',
     reto: 'Busca un momento informal, sin agenda, sin correcciones. Una conversación que no tenga nada importante en juego.',
     frase_puente: 'Sé que no siempre ha sido fácil hablar. Quiero que eso cambie.',
   },
@@ -66,7 +66,7 @@ const LIMITES: Record<GrupoEdad, ResultadoVisible> = {
     ola_principal: 'Ola de Límites Difusos',
     explicacion:
       'A esta edad los límites aún se pueden instalar con más claridad porque el niño/a todavía está construyendo sus referencias de lo que es normal. Es buen momento para establecer acuerdos con estructura, pero con espacio para que él/ella también proponga.',
-    fase_surf: 'U — Ubicar',
+    fase_surf: 'U — Ubicar límites',
     reto: 'Elige un solo acuerdo nuevo esta semana e involúcralo/a en construirlo. Los límites que se negocian se cumplen más.',
     frase_puente: 'Quiero que tengamos reglas claras que los dos entendamos.',
   },
@@ -74,7 +74,7 @@ const LIMITES: Record<GrupoEdad, ResultadoVisible> = {
     ola_principal: 'Ola de Límites Difusos',
     explicacion:
       'Puede que el conflicto no esté solo en la actitud de tu hijo/a, sino en la falta de acuerdos claros, consecuencias sostenibles o límites comunicados sin pelea.',
-    fase_surf: 'U — Ubicar',
+    fase_surf: 'U — Ubicar límites',
     reto: 'Elige un solo límite para ordenar esta semana. No intentes corregir todo al tiempo.',
     frase_puente:
       'No quiero pelear por esto todos los días. Necesitamos un acuerdo claro que los dos podamos entender.',
@@ -83,7 +83,7 @@ const LIMITES: Record<GrupoEdad, ResultadoVisible> = {
     ola_principal: 'Ola de Límites Difusos',
     explicacion:
       'A esta edad imponer límites sin contexto suele generar más resistencia. Lo que funciona mejor es pasar de reglas a acuerdos: explicar el por qué y negociar el cómo. El objetivo no es obediencia sino responsabilidad.',
-    fase_surf: 'U — Ubicar',
+    fase_surf: 'U — Ubicar límites',
     reto: 'Elige un límite importante y propónselo como conversación, no como decreto. Pregúntale qué le parece justo.',
     frase_puente:
       'No quiero seguir peleando por esto. ¿Podemos buscar un acuerdo que funcione para los dos?',
@@ -92,7 +92,7 @@ const LIMITES: Record<GrupoEdad, ResultadoVisible> = {
     ola_principal: 'Ola de Límites Difusos',
     explicacion:
       'Con un hijo/a mayor, los límites empiezan a ser más sobre respeto mutuo que sobre reglas del hogar. Puede que el conflicto sea sobre roles: siguen relacionándose como antes, cuando la dinámica necesita actualizarse.',
-    fase_surf: 'U — Ubicar',
+    fase_surf: 'U — Ubicar límites',
     reto: 'Identifica si el conflicto es sobre una regla concreta o sobre cómo se relacionan. Eso cambia completamente la conversación.',
     frase_puente: 'Creo que necesitamos reajustar cómo nos tratamos ahora que eres mayor.',
   },
@@ -105,7 +105,7 @@ const DESCONEXION: Record<GrupoEdad, ResultadoVisible> = {
     ola_principal: 'Ola de Desconexión Después del Conflicto',
     explicacion:
       'A esta edad los niños/as absorben mucho el ambiente emocional después de una pelea. Si no hay reparación visible, pueden cargar con culpa o confusión sin saber cómo expresarlo.',
-    fase_surf: 'R — Reparar',
+    fase_surf: 'R — Reconectar',
     reto: 'Después del próximo conflicto, sé el primero/a en acercarte con algo pequeño: una pregunta, un abrazo, un gesto. No tienes que resolver todo de una vez.',
     frase_puente: 'Peleamos, pero eso no cambia lo que siento por ti.',
   },
@@ -113,7 +113,7 @@ const DESCONEXION: Record<GrupoEdad, ResultadoVisible> = {
     ola_principal: 'Ola de Desconexión Después del Conflicto',
     explicacion:
       'Puede que el problema más grande no sea la pelea, sino lo que pasa después: silencio, distancia, culpa o dificultad para reparar.',
-    fase_surf: 'R — Reparar',
+    fase_surf: 'R — Reconectar',
     reto: 'Busca una conversación corta para reparar, no para volver a discutir el problema.',
     frase_puente: 'Lo que pasó no me gustó, pero tú me importas más que esta pelea.',
   },
@@ -121,7 +121,7 @@ const DESCONEXION: Record<GrupoEdad, ResultadoVisible> = {
     ola_principal: 'Ola de Desconexión Después del Conflicto',
     explicacion:
       'A esta edad la reparación después del conflicto se hace más difícil porque ambos tienen orgullo en juego. El adolescente puede interpretar el silencio posterior como que así son las cosas, y normalizarlo.',
-    fase_surf: 'R — Reparar',
+    fase_surf: 'R — Reconectar',
     reto: 'Busca una conversación corta para reparar, no para volver a discutir el problema. Un "me importa más la relación que tener razón" puede abrir mucho.',
     frase_puente: 'Lo que pasó no me gustó, pero tú me importas más que esta pelea.',
   },
@@ -129,7 +129,7 @@ const DESCONEXION: Record<GrupoEdad, ResultadoVisible> = {
     ola_principal: 'Ola de Desconexión Después del Conflicto',
     explicacion:
       'Con un hijo/a adulto, los conflictos no resueltos se van apilando y crean distancia estructural. La reparación requiere más intención porque ya no comparten el espacio cotidiano que facilitaba la reconciliación natural.',
-    fase_surf: 'R — Reparar',
+    fase_surf: 'R — Reconectar',
     reto: 'Llámale o escríbele específicamente para reparar, no para revisar el tema del conflicto. La reparación va primero.',
     frase_puente: 'Sé que quedó algo pendiente entre nosotros. Quiero arreglarlo.',
   },
@@ -181,15 +181,61 @@ interface Area {
   maxQ: number
 }
 
+const PREOCUPACION_OLA: Record<string, string> = {
+  'Peleas frecuentes': 'Ola de Desconexión Después del Conflicto',
+  'Dificultades con límites': 'Ola de Límites Difusos',
+  'Uso de pantallas': 'Ola de Límites Difusos',
+  'Dificultades académicas': 'Ola de Límites Difusos',
+  'Rebeldía': 'Ola de Límites Difusos',
+  'Silencio o distancia': 'Ola de Silencio Emocional',
+  'Ansiedad, tristeza o aislamiento': 'Ola de Silencio Emocional',
+  'Baja autoestima': 'Ola de Silencio Emocional',
+  'Apatía o falta de motivación': 'Ola de Silencio Emocional',
+}
+
 export function calcularResultado(
   answers: Answers,
-  edad_hijo: number = 14
+  edad_hijo: number = 14,
+  principal_preocupacion: string = '',
+  nombre_adulto: string = '',
+  nombre_hijo: string = ''
 ): {
   resultado_visible: ResultadoVisible
   promedio_total: number
   prioridad_comercial: string
 } {
   const grupo = getGrupoEdad(edad_hijo)
+
+  const allValues = [
+    answers.q_cierre, answers.q_discusion_limites, answers.q_consecuencias,
+    answers.q_reparacion, answers.q_culpa_cansancio, answers.q_comunicacion_emocional,
+    answers.q_acuerdos, answers.q_rechazo, answers.q_miedo_perder_vinculo, answers.q_sin_ruta,
+  ]
+  const sumTotal = allValues.reduce((a, b) => a + b, 0)
+  const maxTotal = Math.max(...allValues)
+  const promedio_total = sumTotal / allValues.length
+
+  const nombre = nombre_hijo || 'tu hijo/a'
+
+  // "Ya agarraste la ola": suma ≤ 17 y ninguna respuesta ≥ 4
+  if (sumTotal <= 17 && maxTotal <= 3) {
+    const intro = nombre_adulto
+      ? `${nombre_adulto}, tus respuestas muestran`
+      : 'Tus respuestas muestran'
+    const resultado_visible: ResultadoVisible = {
+      ola_principal: 'Ya agarraste la ola 🏄',
+      explicacion: `${intro} una relación que fluye: hay conversación, hay acuerdos y, cuando algo se tuerce, logran volver a hablar. Eso lo construyes tú todos los días, y se nota.`,
+      fase_surf: 'F — Fortalecer',
+      reto: `Pregúntale a ${nombre} por algo de su mundo que no tenga nada que ver con el colegio ni con reglas: una canción, una serie, un amigo. Y solo escucha.`,
+      frase_puente: 'Me gusta mucho cómo estamos. ¿Hay algo que quisieras que hiciéramos más juntos?',
+      ya_agarraste: true,
+    }
+    return {
+      resultado_visible,
+      promedio_total: Math.round(promedio_total * 100) / 100,
+      prioridad_comercial: 'Baja',
+    }
+  }
 
   const silencioAvg =
     (answers.q_cierre + answers.q_comunicacion_emocional + answers.q_rechazo) / 3
@@ -200,12 +246,7 @@ export function calcularResultado(
   const cansancioAvg =
     (answers.q_culpa_cansancio + answers.q_sin_ruta + answers.q_consecuencias) / 3
 
-  const allValues = [
-    answers.q_cierre, answers.q_discusion_limites, answers.q_consecuencias,
-    answers.q_reparacion, answers.q_culpa_cansancio, answers.q_comunicacion_emocional,
-    answers.q_acuerdos, answers.q_rechazo, answers.q_miedo_perder_vinculo, answers.q_sin_ruta,
-  ]
-  const promedio_total = allValues.reduce((a, b) => a + b, 0) / allValues.length
+  const preferredOla = PREOCUPACION_OLA[principal_preocupacion] ?? null
 
   const areas: Area[] = [
     {
@@ -228,6 +269,12 @@ export function calcularResultado(
 
   areas.sort((a, b) => {
     if (Math.abs(b.avg - a.avg) > 0.001) return b.avg - a.avg
+    if (preferredOla) {
+      const aMatches = a.grupo[grupo].ola_principal === preferredOla
+      const bMatches = b.grupo[grupo].ola_principal === preferredOla
+      if (aMatches && !bMatches) return -1
+      if (bMatches && !aMatches) return 1
+    }
     if (b.maxQ !== a.maxQ) return b.maxQ - a.maxQ
     return a.priority - b.priority
   })
@@ -248,8 +295,14 @@ export function calcularResultado(
     intensidad = 'Momento crítico'
   }
 
-  const resultado_visible = {
-    ...areas[0].grupo[grupo],
+  const replaceNombre = (text: string) => text.replace(/tu hijo\/a/g, nombre)
+  const base = areas[0].grupo[grupo]
+
+  const resultado_visible: ResultadoVisible = {
+    ...base,
+    explicacion: replaceNombre(base.explicacion),
+    reto: replaceNombre(base.reto),
+    frase_puente: replaceNombre(base.frase_puente),
     segunda_ola,
     intensidad,
   }

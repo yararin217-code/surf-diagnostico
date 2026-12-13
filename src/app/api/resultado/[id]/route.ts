@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { CONSEJO_POR_NUMERO } from '@/lib/numerologia'
 
 export async function GET(
   _req: NextRequest,
@@ -24,7 +25,7 @@ export async function GET(
     const { data, error } = await supabase
       .from('diagnosticos_surf')
       .select(
-        'nombre_adulto, nombre_hijo, genero_hijo, principal_preocupacion, ola_principal, fase_surf, resultado_visible, prioridad_comercial'
+        'nombre_adulto, nombre_hijo, genero_hijo, principal_preocupacion, ola_principal, fase_surf, resultado_visible, prioridad_comercial, adulto_final_number, hijo_final_number, adulto_numerology_keyword, hijo_numerology_keyword'
       )
       .eq('id', id)
       .single()
@@ -34,8 +35,7 @@ export async function GET(
       return NextResponse.json({ error: 'Resultado no encontrado' }, { status: 404 })
     }
 
-    // resultado_visible is stored as JSONB and already includes palabra_adulto,
-    // palabra_hijo, alerta_salud_mental from the new record shape
+    const hijoFinalNumber = data.hijo_final_number as number | undefined
     const record = {
       nombre_adulto: data.nombre_adulto,
       nombre_hijo: data.nombre_hijo,
@@ -45,6 +45,11 @@ export async function GET(
       fase_surf: data.fase_surf,
       resultado_visible: data.resultado_visible,
       prioridad_comercial: data.prioridad_comercial,
+      adulto_final_number: data.adulto_final_number,
+      hijo_final_number: hijoFinalNumber,
+      palabra_adulto: data.adulto_numerology_keyword,
+      palabra_hijo: data.hijo_numerology_keyword,
+      consejo_hijo: hijoFinalNumber ? (CONSEJO_POR_NUMERO[hijoFinalNumber] ?? '') : '',
     }
 
     return NextResponse.json({ record }, { status: 200 })
