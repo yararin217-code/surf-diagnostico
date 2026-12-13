@@ -16,9 +16,19 @@ export async function GET(req: NextRequest) {
     .order('created_at', { ascending: false })
 
   if (error) {
-    console.error('Supabase fetch error:', error)
+    console.error('[admin] Supabase fetch error:', error)
     return NextResponse.json({ error: 'Error obteniendo datos' }, { status: 500 })
   }
 
-  return NextResponse.json({ data })
+  // Rename server-side internal column names before sending to client
+  const sanitized = (data ?? []).map((row: Record<string, unknown>) => {
+    const { adulto_numerology_keyword, hijo_numerology_keyword, ...rest } = row
+    return {
+      ...rest,
+      palabra_adulto: adulto_numerology_keyword,
+      palabra_hijo: hijo_numerology_keyword,
+    }
+  })
+
+  return NextResponse.json({ data: sanitized })
 }

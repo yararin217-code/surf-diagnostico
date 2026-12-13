@@ -185,7 +185,7 @@ function DetailView({
           </div>
         </div>
 
-        {/* Numerología interna */}
+        {/* Información simbólica interna */}
         <div className="bg-white rounded-2xl border p-5">
           <h3 className="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-1">Información simbólica interna</h3>
           <p className="text-xs text-gray-400 italic mb-3">Uso interno exclusivo. No se muestra al usuario.</p>
@@ -193,12 +193,12 @@ function DetailView({
             <div className="bg-gray-50 rounded-xl p-3">
               <p className="text-xs text-gray-400 mb-1">Adulto — {record.nombre_adulto}</p>
               <p className="font-bold text-gray-800">Nº {record.adulto_final_number} <span className="text-xs text-gray-500">(compuesto: {record.adulto_compound_number})</span></p>
-              <p className="text-xs text-gray-500 mt-0.5">{record.adulto_numerology_keyword}</p>
+              <p className="text-xs text-gray-500 mt-0.5">{record.palabra_adulto}</p>
             </div>
             <div className="bg-gray-50 rounded-xl p-3">
               <p className="text-xs text-gray-400 mb-1">Hijo/a — {record.nombre_hijo}</p>
               <p className="font-bold text-gray-800">Nº {record.hijo_final_number} <span className="text-xs text-gray-500">(compuesto: {record.hijo_compound_number})</span></p>
-              <p className="text-xs text-gray-500 mt-0.5">{record.hijo_numerology_keyword}</p>
+              <p className="text-xs text-gray-500 mt-0.5">{record.palabra_hijo}</p>
             </div>
           </div>
           <div className="bg-gray-50 rounded-xl p-3">

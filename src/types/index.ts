@@ -31,6 +31,9 @@ export interface ResultadoVisible {
   frase_puente: string
   segunda_ola?: string
   intensidad?: string
+  palabra_adulto?: string
+  palabra_hijo?: string
+  alerta_salud_mental?: boolean
 }
 
 export interface DiagnosticoRecord {
@@ -63,10 +66,10 @@ export interface DiagnosticoRecord {
   resultado_visible: ResultadoVisible
   adulto_compound_number: number
   adulto_final_number: number
-  adulto_numerology_keyword: string
+  palabra_adulto: string
   hijo_compound_number: number
   hijo_final_number: number
-  hijo_numerology_keyword: string
+  palabra_hijo: string
   lectura_simbolica_interna: string
   prioridad_comercial: string
   nota_interna: string

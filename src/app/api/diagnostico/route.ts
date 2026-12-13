@@ -97,6 +97,10 @@ export async function POST(req: NextRequest) {
       `Prioridad comercial: ${prioridad_comercial}.`,
     ].join(' ')
 
+    const alerta_salud_mental =
+      data.principal_preocupacion === 'Ansiedad, tristeza o aislamiento' ||
+      resultado_visible.intensidad === 'Momento crítico'
+
     const record = {
       nombre_adulto: data.nombre_adulto,
       nombre_hijo: data.nombre_hijo,
@@ -104,7 +108,12 @@ export async function POST(req: NextRequest) {
       principal_preocupacion: data.principal_preocupacion,
       ola_principal: resultado_visible.ola_principal,
       fase_surf: resultado_visible.fase_surf,
-      resultado_visible,
+      resultado_visible: {
+        ...resultado_visible,
+        palabra_adulto: adultoNum.keyword,
+        palabra_hijo: hijoNum.keyword,
+        alerta_salud_mental,
+      },
       prioridad_comercial,
     }
 
@@ -145,7 +154,7 @@ export async function POST(req: NextRequest) {
         promedio_total,
         ola_principal: resultado_visible.ola_principal,
         fase_surf: resultado_visible.fase_surf,
-        resultado_visible,
+        resultado_visible: record.resultado_visible,
         adulto_compound_number: adultoNum.compound_number,
         adulto_final_number: adultoNum.final_number,
         adulto_numerology_keyword: adultoNum.keyword,
@@ -160,16 +169,35 @@ export async function POST(req: NextRequest) {
       .single()
 
     if (error) {
-      console.error('Supabase insert error:', error)
+      console.error('[diagnostico] Supabase insert error:', {
+        code: error.code,
+        message: error.message,
+        hint: error.hint,
+      })
+      // Código PGRST204 o conexión rechazada suele indicar proyecto pausado
+      const esPausado =
+        error.message?.includes('fetch') ||
+        error.message?.includes('connect') ||
+        error.code === 'PGRST204'
+      if (esPausado) {
+        return NextResponse.json(
+          { error: 'El servicio no está disponible en este momento. Intenta en unos minutos.' },
+          { status: 503 }
+        )
+      }
       return NextResponse.json(
-        { error: 'Error guardando el diagnóstico. Intenta de nuevo.' },
+        { error: 'No pudimos guardar tu diagnóstico. Intenta de nuevo.' },
         { status: 500 }
       )
     }
 
     return NextResponse.json({ id: inserted.id, record }, { status: 201 })
   } catch (err) {
-    console.error('API error:', err)
-    return NextResponse.json({ error: 'Error interno del servidor' }, { status: 500 })
+    const message = err instanceof Error ? err.message : String(err)
+    console.error('[diagnostico] Error inesperado:', message)
+    return NextResponse.json(
+      { error: 'Ocurrió un error inesperado. Intenta de nuevo en unos minutos.' },
+      { status: 500 }
+    )
   }
 }

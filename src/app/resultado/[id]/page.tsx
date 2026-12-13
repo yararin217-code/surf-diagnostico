@@ -226,6 +226,15 @@ export default function ResultadoPage() {
           <h1 className="text-2xl font-bold text-gray-800">{record.nombre_adulto} 👋</h1>
         </div>
 
+        {/* Bloque de salud mental — solo cuando rv.alerta_salud_mental es true */}
+        {/* PENDIENTE: texto de Yara. Descomenta y agrega el copy cuando esté listo. */}
+        {/* {rv.alerta_salud_mental && (
+          <div className="bg-amber-50 border border-amber-200 rounded-2xl p-5 mb-5">
+            <p className="text-sm font-semibold text-amber-800 mb-2">⚠️ TÍTULO DEL BLOQUE</p>
+            <p className="text-sm text-amber-700 leading-relaxed">TEXTO DEL BLOQUE</p>
+          </div>
+        )} */}
+
         {/* Ola principal + intensidad */}
         <div className={`bg-gradient-to-br ${gradientClass} rounded-3xl p-6 text-white mb-5 shadow-lg`}>
           <div className="flex items-center justify-between mb-3">
@@ -288,6 +297,32 @@ export default function ResultadoPage() {
             Puedes usarla tal cual o adaptarla con tus propias palabras.
           </p>
         </div>
+
+        {/* Perfil de comunicación — palabras clave por persona */}
+        {(rv.palabra_adulto || rv.palabra_hijo) && (
+          <div className="card mb-5 border border-[#50c4c6]/20">
+            <p className="text-xs font-semibold text-[#50c4c6] uppercase tracking-wide mb-4">
+              🔑 Tu perfil de comunicación
+            </p>
+            <div className="grid grid-cols-2 gap-3">
+              {rv.palabra_adulto && (
+                <div className="bg-[#e8f9f9] rounded-xl p-3">
+                  <p className="text-[10px] font-medium text-gray-500 uppercase tracking-wide mb-1">Tu tendencia</p>
+                  <p className="text-sm text-gray-700 leading-snug">{rv.palabra_adulto}</p>
+                </div>
+              )}
+              {rv.palabra_hijo && (
+                <div className="bg-gray-50 rounded-xl p-3">
+                  <p className="text-[10px] font-medium text-gray-500 uppercase tracking-wide mb-1">Su tendencia</p>
+                  <p className="text-sm text-gray-700 leading-snug">{rv.palabra_hijo}</p>
+                </div>
+              )}
+            </div>
+            <p className="text-xs text-gray-400 mt-3 leading-relaxed">
+              Reconocer las tendencias de cada uno puede ayudarte a elegir mejor el momento y el tono cuando quieras acercarte.
+            </p>
+          </div>
+        )}
 
         {/* Compartir */}
         <div className="flex justify-center mb-6">
