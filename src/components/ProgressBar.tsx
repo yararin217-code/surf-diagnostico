@@ -3,7 +3,7 @@ interface ProgressBarProps {
   totalSteps: number
 }
 
-const STEP_LABELS = ['Tus datos', 'Tu hijo/a', 'Diagnóstico', 'Confirmación']
+const STEP_LABELS = ['Tus datos', 'Tu hijo/a', 'Preguntas', 'Confirmación']
 
 export default function ProgressBar({ currentStep, totalSteps }: ProgressBarProps) {
   return (

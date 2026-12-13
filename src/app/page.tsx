@@ -8,7 +8,7 @@ export default function HomePage() {
         <div className="flex items-center gap-2">
           <span className="text-2xl font-bold text-[#50c4c6]">SURF</span>
           <span className="text-sm text-gray-400 font-medium hidden sm:inline">
-            Diagnóstico Familiar
+            Test de 2 minutos sobre la conexión con tu adolescente
           </span>
         </div>
       </header>
@@ -41,7 +41,7 @@ export default function HomePage() {
           </h1>
 
           <p className="text-lg text-gray-500 leading-relaxed mb-10 max-w-md mx-auto">
-            Responde este diagnóstico inicial y recibe una primera ruta para empezar a
+            Responde este test y recibe una primera ruta para empezar a
             reconectar sin gritos, culpa ni peleas.
           </p>
 
@@ -49,7 +49,7 @@ export default function HomePage() {
             href="/diagnostico"
             className="inline-block bg-[#50c4c6] hover:bg-[#3db5b7] text-white font-semibold px-10 py-4 rounded-full text-lg transition-all duration-200 shadow-md hover:shadow-xl hover:-translate-y-0.5"
           >
-            Iniciar diagnóstico
+            Descubre qué surfista eres
           </Link>
 
           {/* Trust signals */}
@@ -87,7 +87,7 @@ export default function HomePage() {
           </div>
 
           <p className="mt-8 text-xs text-gray-400 max-w-sm mx-auto leading-relaxed">
-            Este diagnóstico no reemplaza un proceso psicológico o terapéutico. Es una
+            Este test no reemplaza un proceso psicológico o terapéutico. Es una
             herramienta inicial de orientación familiar.
           </p>
         </div>

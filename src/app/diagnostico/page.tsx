@@ -1,7 +1,7 @@
 import DiagnosticoForm from '@/components/DiagnosticoForm'
 
 export const metadata = {
-  title: 'Diagnóstico | SURF Diagnóstico Familiar',
+  title: '¿Qué surfista eres en tu casa? | Yara Moreno: The Cool Mom',
 }
 
 export default function DiagnosticoPage() {

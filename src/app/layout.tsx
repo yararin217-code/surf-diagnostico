@@ -9,9 +9,9 @@ const inter = Inter({
 })
 
 export const metadata: Metadata = {
-  title: 'SURF Diagnóstico Familiar',
+  title: '¿Qué surfista eres en tu casa? | Yara Moreno: The Cool Mom',
   description:
-    'Descubre qué está pasando en la relación con tu adolescente. Responde el diagnóstico inicial y recibe una primera ruta para reconectar.',
+    'Test de 2 minutos sobre la conexión con tu adolescente. Responde y descubre qué surfista eres en tu casa.',
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

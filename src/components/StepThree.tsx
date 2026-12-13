@@ -135,7 +135,7 @@ export default function StepThree({ data, errors, onChange }: StepThreeProps) {
   return (
     <div className="space-y-4">
       <div>
-        <h2 className="text-xl font-bold text-gray-800 mb-1">Diagnóstico relacional</h2>
+        <h2 className="text-xl font-bold text-gray-800 mb-1">Tu momento con tu adolescente</h2>
         <p className="text-sm text-gray-500 mb-3">
           Lee cada situación y marca con qué frecuencia ocurre en tu caso.
         </p>

@@ -186,7 +186,7 @@ export default function DiagnosticoForm() {
 
       if (!res.ok) {
         setSubmitError(
-          json.error ?? 'Hubo un error al procesar tu diagnóstico. Intenta de nuevo.'
+          json.error ?? 'Hubo un error al procesar tu test. Intenta de nuevo.'
         )
         return
       }
@@ -213,8 +213,8 @@ export default function DiagnosticoForm() {
       {/* Logo */}
       <div className="text-center mb-6">
         <a href="/" className="inline-flex items-center gap-2">
-          <span className="text-2xl font-bold text-[#50c4c6]">SURF</span>
-          <span className="text-sm text-gray-400">Diagnóstico Familiar</span>
+          <span className="text-2xl font-bold text-[#50c4c6]">¿Qué surfista eres en tu casa?</span>
+          <span className="text-sm text-gray-400">Test de 2 minutos sobre la conexión con tu adolescente</span>
         </a>
       </div>
 

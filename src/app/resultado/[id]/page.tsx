@@ -134,7 +134,7 @@ export default function ResultadoPage() {
     const nombre = record?.nombre_adulto ?? ''
     const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? ''
     const whatsappMessage = encodeURIComponent(
-      'Hola Yara, hice el diagnóstico SURF y me dijeron que mi caso puede requerir orientación directa. Me gustaría hablar contigo.'
+      'Hola Yara, hice el test ¿Qué surfista eres en tu casa? y me dijeron que mi caso puede requerir orientación directa. Me gustaría hablar contigo.'
     )
     const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${whatsappMessage}`
 
@@ -143,8 +143,8 @@ export default function ResultadoPage() {
         <div className="max-w-md w-full mx-auto text-center">
           <div className="text-center mb-8">
             <Link href="/" className="inline-flex items-center gap-2">
-              <span className="text-2xl font-bold text-[#50c4c6]">SURF</span>
-              <span className="text-sm text-gray-400">Diagnóstico Familiar</span>
+              <span className="text-2xl font-bold text-[#50c4c6]">¿Qué surfista eres en tu casa?</span>
+              <span className="text-sm text-gray-400">Test de 2 minutos sobre la conexión con tu adolescente</span>
             </Link>
           </div>
 
@@ -158,7 +158,7 @@ export default function ResultadoPage() {
             )}
 
             <h2 className="text-xl font-bold text-gray-800 mb-4 leading-snug">
-              Este diagnóstico está diseñado para acompañar a padres de jóvenes entre 10 y 25 años
+              Este test está diseñado para acompañar a padres de jóvenes entre 10 y 25 años
             </h2>
 
             <p className="text-sm text-gray-500 leading-relaxed mb-6">
@@ -191,7 +191,7 @@ export default function ResultadoPage() {
     return (
       <main className="min-h-screen bg-gradient-to-br from-[#e8f9f9] via-white to-[#f0fafa] flex items-center justify-center px-4">
         <div className="text-center">
-          <p className="text-gray-500 mb-4">No encontramos este diagnóstico.</p>
+          <p className="text-gray-500 mb-4">No encontramos este resultado.</p>
           <Link href="/" className="btn-primary text-sm">Volver al inicio</Link>
         </div>
       </main>
@@ -204,7 +204,7 @@ export default function ResultadoPage() {
 
   const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? ''
   const whatsappMessage = encodeURIComponent(
-    'Hola Yara, hice el diagnóstico SURF y quiero orientación para mi caso.'
+    'Hola Yara, hice el test ¿Qué surfista eres en tu casa? y quiero orientación para mi caso.'
   )
   const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${whatsappMessage}`
 
@@ -215,14 +215,14 @@ export default function ResultadoPage() {
         {/* Logo */}
         <div className="text-center mb-8">
           <Link href="/" className="inline-flex items-center gap-2">
-            <span className="text-2xl font-bold text-[#50c4c6]">SURF</span>
-            <span className="text-sm text-gray-400">Diagnóstico Familiar</span>
+            <span className="text-2xl font-bold text-[#50c4c6]">¿Qué surfista eres en tu casa?</span>
+            <span className="text-sm text-gray-400">Test de 2 minutos sobre la conexión con tu adolescente</span>
           </Link>
         </div>
 
         {/* Saludo */}
         <div className="text-center mb-6">
-          <p className="text-gray-500 text-sm mb-1">Tu diagnóstico está listo,</p>
+          <p className="text-gray-500 text-sm mb-1">Tu resultado está listo,</p>
           <h1 className="text-2xl font-bold text-gray-800">{record.nombre_adulto} 👋</h1>
         </div>
 
@@ -233,7 +233,7 @@ export default function ResultadoPage() {
             {record.principal_preocupacion === 'Ansiedad, tristeza o aislamiento' ? (
               <>
                 <p className="text-sm text-amber-800 leading-relaxed mb-2">
-                  Marcaste que tu principal preocupación es ansiedad, tristeza o aislamiento en tu hijo/a. Eso merece más que un diagnóstico relacional.
+                  Marcaste que tu principal preocupación es ansiedad, tristeza o aislamiento en tu hijo/a. Eso merece más que un test.
                 </p>
                 <p className="text-sm text-amber-800 leading-relaxed mb-2">
                   Este resultado puede ayudarte a entender cómo se comunican — pero si hay señales de malestar emocional en tu hijo/a, el paso más importante es una valoración con un profesional de salud mental. No tienes que esperar a que sea una crisis para pedirla.
@@ -248,7 +248,7 @@ export default function ResultadoPage() {
                   Tus respuestas indican que la situación en casa está en un punto de alta tensión. Eso es mucho peso para cargarlo solo/a.
                 </p>
                 <p className="text-sm text-amber-800 leading-relaxed mb-2">
-                  Este diagnóstico puede orientarte sobre la dinámica entre ustedes, pero un nivel de tensión así también merece el acompañamiento de un profesional — ya sea para ti, para tu hijo/a, o para los dos juntos.
+                  Este test puede orientarte sobre la dinámica entre ustedes, pero un nivel de tensión así también merece el acompañamiento de un profesional — ya sea para ti, para tu hijo/a, o para los dos juntos.
                 </p>
                 <p className="text-sm text-amber-700 leading-relaxed">
                   El resultado que sigue es un mapa. Úsalo, pero no lo uses solo.

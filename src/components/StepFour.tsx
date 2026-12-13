@@ -57,7 +57,7 @@ export default function StepFour({ data, isSubmitting, submitError }: StepFourPr
       {isSubmitting && (
         <div className="flex items-center justify-center gap-3 py-4">
           <div className="w-5 h-5 border-2 border-[#50c4c6] border-t-transparent rounded-full animate-spin" />
-          <span className="text-sm text-gray-500">Procesando tu diagnóstico...</span>
+          <span className="text-sm text-gray-500">Preparando tu resultado...</span>
         </div>
       )}
 
