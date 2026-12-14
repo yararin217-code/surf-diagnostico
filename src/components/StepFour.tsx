@@ -63,7 +63,7 @@ export default function StepFour({ data, isSubmitting, submitError }: StepFourPr
 
       <p className="text-xs text-gray-400 leading-relaxed flex items-start gap-1.5 justify-center">
         <span>🔒</span>
-        <span>Tus datos se usan únicamente para enviarte tu resultado y personalizar la experiencia. No los compartimos con terceros.</span>
+        <span>Tus respuestas son confidenciales. Solo yo las reviso. No las comparto ni las vendo, y las uso únicamente para darte tu resultado y, si lo autorizas, para contactarte. Si quieres que borre tus datos, escríbeme a info@yaramoreno.com.</span>
       </p>
 
       <p className="text-xs text-gray-400 text-center leading-relaxed">

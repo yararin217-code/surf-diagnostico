@@ -315,14 +315,6 @@ export default function ResultadoPage() {
           </div>
         </div>
 
-        {/* Reto 24h */}
-        <div className="card mb-4 border-l-4 border-[#50c4c6]">
-          <p className="text-xs font-semibold text-[#50c4c6] uppercase tracking-wide mb-2">
-            ⏱ Tu reto de 24 horas
-          </p>
-          <p className="text-sm text-gray-700 leading-relaxed">{rv.reto}</p>
-        </div>
-
         {/* Nota evaluación profesional */}
         {rv.nota_evaluacion_profesional && (
           <div className="bg-blue-50 border border-blue-100 rounded-2xl p-4 mb-4">
@@ -331,6 +323,14 @@ export default function ResultadoPage() {
             </p>
           </div>
         )}
+
+        {/* Reto 24h */}
+        <div className="card mb-4 border-l-4 border-[#50c4c6]">
+          <p className="text-xs font-semibold text-[#50c4c6] uppercase tracking-wide mb-2">
+            ⏱ Tu reto de 24 horas
+          </p>
+          <p className="text-sm text-gray-700 leading-relaxed">{rv.reto}</p>
+        </div>
 
         {/* Frase puente */}
         <div className="bg-gray-50 border border-gray-200 rounded-2xl p-5 mb-6">
@@ -352,16 +352,12 @@ export default function ResultadoPage() {
               Lo que dicen sus fechas
             </p>
             <p className="text-xs text-gray-400 mb-4">(un dato simbólico, para leerlo con curiosidad)</p>
-            <div className="space-y-1 mb-4">
-              <p className="text-sm text-gray-600">
-                {record.nombre_adulto}:{' '}
-                <span className="font-medium text-gray-700">{record.palabra_adulto}</span>
-              </p>
-              <p className="text-sm text-gray-600">
-                {record.nombre_hijo}:{' '}
-                <span className="font-medium text-gray-700">{record.palabra_hijo}</span>
-              </p>
-            </div>
+            <p className="text-sm text-gray-700 leading-relaxed mb-3">
+              Tu fuerza natural puede estar en{' '}
+              <span className="font-medium">{record.palabra_adulto}</span>.
+              {' '}La de {record.nombre_hijo}, en{' '}
+              <span className="font-medium">{record.palabra_hijo}</span>.
+            </p>
             {record.consejo_hijo && (
               <p className="text-sm text-gray-700 leading-relaxed">
                 <span className="font-semibold">Para conectar con {record.nombre_hijo}:</span>{' '}

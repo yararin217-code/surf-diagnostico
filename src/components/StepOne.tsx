@@ -125,7 +125,7 @@ export default function StepOne({ data, errors, onChange }: StepOneProps) {
       {/* Privacidad */}
       <p className="text-xs text-gray-400 leading-relaxed flex items-start gap-1.5">
         <span>🔒</span>
-        <span>Tus datos se usan únicamente para enviarte tu resultado y personalizar la experiencia. No los compartimos con terceros.</span>
+        <span>Tus respuestas son confidenciales. Solo yo las reviso. No las comparto ni las vendo, y las uso únicamente para darte tu resultado y, si lo autorizas, para contactarte. Si quieres que borre tus datos, escríbeme a info@yaramoreno.com.</span>
       </p>
 
       {/* Rol */}
@@ -169,8 +169,7 @@ export default function StepOne({ data, errors, onChange }: StepOneProps) {
       <div className="bg-[#e8f9f9] rounded-xl p-4">
         <p className="text-xs text-gray-600 mb-3 leading-relaxed">
           Usaremos tus datos para enviarte tu resultado, contactarte si solicitas orientación y
-          personalizar la experiencia. Tu fecha de cumpleaños puede usarse para mensajes
-          especiales y como referencia simbólica interna. No hacemos diagnósticos clínicos ni
+          personalizar la experiencia. No hacemos diagnósticos clínicos ni
           etiquetamos a tu hijo/a.
         </p>
         <label className="flex items-start gap-3 cursor-pointer">

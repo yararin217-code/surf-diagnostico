@@ -120,7 +120,7 @@ export async function POST(req: NextRequest) {
     const nota_evaluacion_profesional =
       data.principal_preocupacion === 'Apatía o falta de motivación' ||
       data.principal_preocupacion === 'Baja autoestima'
-        ? 'Si estos síntomas llevan varias semanas, puede ser útil consultar con un profesional de salud mental.'
+        ? 'Si esto lleva varias semanas o notas cambios en sueño, apetito o ánimo, vale la pena una valoración con un profesional de salud mental.'
         : undefined
 
     const record = {

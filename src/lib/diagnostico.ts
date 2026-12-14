@@ -183,11 +183,11 @@ interface Area {
 
 const PREOCUPACION_OLA: Record<string, string> = {
   'Peleas frecuentes': 'Ola de Desconexión Después del Conflicto',
-  'Dificultades con límites': 'Ola de Límites Difusos',
-  'Uso de pantallas': 'Ola de Límites Difusos',
-  'Dificultades académicas': 'Ola de Límites Difusos',
-  'Rebeldía': 'Ola de Límites Difusos',
-  'Silencio o distancia': 'Ola de Silencio Emocional',
+  'Límites y autoridad': 'Ola de Límites Difusos',
+  'Pantallas y hábitos': 'Ola de Límites Difusos',
+  'Estudio y responsabilidad': 'Ola de Límites Difusos',
+  'Rebeldía o desafío': 'Ola de Límites Difusos',
+  'Silencio o distancia emocional': 'Ola de Silencio Emocional',
   'Ansiedad, tristeza o aislamiento': 'Ola de Silencio Emocional',
   'Baja autoestima': 'Ola de Silencio Emocional',
   'Apatía o falta de motivación': 'Ola de Silencio Emocional',
@@ -295,7 +295,9 @@ export function calcularResultado(
     intensidad = 'Momento crítico'
   }
 
-  const replaceNombre = (text: string) => text.replace(/tu hijo\/a/g, nombre)
+  const replaceNombre = (text: string) => text
+    .replace(/tu hijo\/a/g, nombre)
+    .replace(/un hijo\/a (mayor|adulto)/g, nombre)
   const base = areas[0].grupo[grupo]
 
   const resultado_visible: ResultadoVisible = {
