@@ -29,7 +29,7 @@ const SURF_COLORS: Record<string, string> = {
 }
 
 const SURF_EMOJI: Record<string, string> = {
-  'S — Sincronizar': '🎯',
+  'S — Sintonizar': '🎯',
   'U — Ubicar límites': '🗺️',
   'R — Reconectar': '🔧',
   'F — Fortalecer': '💪',

@@ -29,7 +29,7 @@ const SILENCIO: Record<GrupoEdad, ResultadoVisible> = {
     ola_principal: 'Ola de Silencio Emocional',
     explicacion:
       'A esta edad los niños/as que están entrando a la adolescencia pueden cerrarse de golpe, especialmente si sienten que no van a ser entendidos. El silencio no siempre es rechazo — muchas veces es ensayo.',
-    fase_surf: 'S — Sincronizar',
+    fase_surf: 'S — Sintonizar',
     reto: 'Durante las próximas 24 horas, haz una actividad junto a él/ella sin hablar de temas importantes. La conexión sin agenda primero.',
     frase_puente: 'No tengo que entenderlo todo. Solo quiero estar cerca.',
   },
@@ -37,7 +37,7 @@ const SILENCIO: Record<GrupoEdad, ResultadoVisible> = {
     ola_principal: 'Ola de Silencio Emocional',
     explicacion:
       'Puede que en este momento tu hijo/a esté hablando menos, evitando conversaciones o respondiendo desde la distancia. A esta edad el grupo de pares toma mucho peso y el adulto puede sentirse desplazado. El primer paso no es presionar más, sino crear una entrada segura para volver a conversar.',
-    fase_surf: 'S — Sincronizar',
+    fase_surf: 'S — Sintonizar',
     reto: 'Durante las próximas 24 horas, haz una pregunta sin corregir la respuesta. Solo escucha.',
     frase_puente: 'Quiero entenderte mejor, no empezar otra pelea.',
   },
@@ -45,7 +45,7 @@ const SILENCIO: Record<GrupoEdad, ResultadoVisible> = {
     ola_principal: 'Ola de Silencio Emocional',
     explicacion:
       'A esta edad el silencio suele ser una forma de pedir espacio y ser tratado/a como alguien con criterio propio. Forzar la conversación puede profundizar el cierre. Lo que más funciona es mostrar disponibilidad sin condiciones.',
-    fase_surf: 'S — Sincronizar',
+    fase_surf: 'S — Sintonizar',
     reto: 'Escríbele un mensaje corto sin esperar respuesta inmediata. Solo hazle saber que estás ahí cuando quiera hablar.',
     frase_puente: 'No necesito que me cuentes todo. Solo quiero que sepas que siempre puedes.',
   },
@@ -53,7 +53,7 @@ const SILENCIO: Record<GrupoEdad, ResultadoVisible> = {
     ola_principal: 'Ola de Silencio Emocional',
     explicacion:
       'Con un hijo/a mayor, el silencio puede venir de una dinámica instalada desde antes: si las conversaciones terminaban en conflicto, aprendió a no hablar. Reconstruir eso requiere paciencia y conversaciones distintas.',
-    fase_surf: 'S — Sincronizar',
+    fase_surf: 'S — Sintonizar',
     reto: 'Busca un momento informal, sin agenda, sin correcciones. Una conversación que no tenga nada importante en juego.',
     frase_puente: 'Sé que no siempre ha sido fácil hablar. Quiero que eso cambie.',
   },
